@@ -2,7 +2,11 @@
 
 Aglex is a support tool for building serverless web applications using [Amazon API Gateway], [AWS Lambda] and [Express].
 
-- [Manage IAM Role](./iam_role)
+## Contents
+
+- [Using CLI](./cli)
+- [Using library](./lib)
+- [Managing IAM Role](./iam_role)
 
 [aglex-img]: https://raw.githubusercontent.com/u-minor/aglex/master/logo.png
 [Amazon API Gateway]: https://aws.amazon.com/api-gateway/

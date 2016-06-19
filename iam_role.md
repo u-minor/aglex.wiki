@@ -1,4 +1,4 @@
-# Manage IAM Role
+# Managing IAM Role
 
 AWS Lambda function needs IAM role to execute.
 
