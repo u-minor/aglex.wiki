@@ -13,7 +13,7 @@ Aglex uses YAML configuration file.
 You can get config template by using
 
 - [CLI: generate config](./cli#generate-config)
-- [Module: generateConfig](./module#generateConfig)
+- [Module: generateConfig](./module#generateconfig)
 
 or directly access to [source](https://github.com/u-minor/aglex/blob/master/config/config.yml).
 
@@ -87,8 +87,6 @@ e.g. `lambda-myapp` -> `arn:aws:iam::ACCOUNTID:role/lambda-myapp`
 
 ## apiGateway block
 
-API Gateway info to create / update.
-
 ```yaml
 apiGateway:
   name: YOUR_API_NAME
@@ -124,4 +122,66 @@ apiGateway:
       - GET
       - PUT
       - OPTIONS
+```
+
+API Gateway info to create / update.
+
+### name
+
+The name of the RestApi.
+
+### description
+
+The description of the RestApi.
+
+### methodDefinitions
+
+The method definitions for each HTTP method.
+This definition name will be used at `resources` below.
+
+It is enough to define 2 methods `OPTIONS` and `_DEFAULT_` for most of us.
+
+`_DEFAULT_` is the fallback method to be used when cannot find method name in the definitions.
+
+```yaml
+_DEFAULT_:
+  request:
+    type: Lambda
+  responses:
+    200:
+      responseHeaders: &defaultHeaders
+        Access-Control-Allow-Origin: "'*'"
+```
+
+Please refer [Method definitions](method_definitions) for detail information.
+
+### resources
+
+The resource definitions for each API endpoint.
+
+If you define endpoint path with HTTP methods array,
+
+```yaml
+/path/to/static/endpoint:
+  - GET
+```
+
+Aglex expands it to object automatically by referring method definitions.
+
+```yaml
+/path/to/static/endpoint:
+  GET:
+    request:
+      type: Lambda
+    responses:
+      200:
+        responseHeaders: &defaultHeaders
+          Access-Control-Allow-Origin: "'*'"
+```
+
+If you want to use path parameters, embed `{some_name}` to your endpoint.
+
+```yaml
+/users/{user_id}/resources/{resource_id}:
+  - GET
 ```
