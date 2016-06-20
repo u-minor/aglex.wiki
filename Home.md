@@ -4,6 +4,8 @@ Aglex is a support tool for building serverless web applications using [Amazon A
 
 ## Contents
 
+- [Config file](./config)
+
 - [Using CLI](./cli)
 - [Using node module](./module)
   - [Using with Gulp](./gulp)
